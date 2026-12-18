@@ -1,1 +1,58 @@
-<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>RefTrack — личный кабинет</title><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./profile-menu.css"><link rel="stylesheet" href="./email-login.css"></head><body><div class="app-shell cabinet-shell"><aside class="sidebar"><a class="brand"><span class="brand-mark">R</span><span>RefTrack</span></a><nav class="menu"><button class="nav-item active" data-view="calendar"><span>□</span>Мой календарь</button></nav><div class="sidebar-footer"><button class="profile active" id="cabinet-profile" type="button"><span class="avatar">ЛК</span><span><b>Личный кабинет</b><small>Судья</small></span></button></div></aside><main><header class="topbar cabinet-topbar"><div><p class="eyebrow">СЕЗОН 2026/27</p><h1 id="page-title">Мой календарь</h1></div></header><section class="view active" id="calendar"><div class="calendar-welcome"><div><p class="eyebrow">ПЛАНИРОВАНИЕ АКТИВНОСТИ</p><h2>Ваша активность</h2><p>Выберите день в календаре — справа откроется его план. Там можно добавить матч или тренировку с файлом.</p></div><div class="legend"><span><i class="legend-training"></i>Тренировка</span><span><i class="legend-match"></i>Матч</span></div></div><div class="calendar-layout refined-calendar"><section class="panel calendar-panel"><div class="calendar-head"><button id="prev-month">‹</button><h3 id="calendar-month"></h3><button id="next-month">›</button></div><div class="weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="days" id="calendar-days"></div></section><aside class="panel day-panel" id="day-panel"><p class="eyebrow" id="selected-date-label"></p><h3 id="selected-date-title">Активность на день</h3><div id="day-events" class="day-events"></div><div class="quick-actions"><p>Добавить на эту дату</p><button class="quick-training" data-type="training">↗ <span><b>Тренировку</b><small>Видео или файл</small></span></button><button class="quick-match" data-type="match">◷ <span><b>Матч</b><small>Ссылка на трансляцию</small></span></button></div></aside></div></section></main></div><dialog id="event-modal"><form method="dialog" id="event-form"><div class="modal-head"><div><p class="eyebrow">ЗАПИСЬ НА ДЕНЬ</p><h2 id="event-modal-title">Добавить тренировку</h2></div><button class="close" value="cancel">×</button></div><label>Дата<input type="date" id="event-date" required></label><label>Тип события<select id="event-type"><option value="training">Тренировка</option><option value="match">Матч</option></select></label><label>Название<input id="event-title" placeholder="Например, ОФП в манеже" required></label><label>Ссылка <span class="optional">необязательно</span><input id="event-link" type="url" placeholder="https://"></label><label class="upload" for="event-file">⇧ <span>Прикрепить файл</span><small id="file-name">Видео, PDF или документ</small><input id="event-file" type="file" accept="video/*,.pdf,.doc,.docx" hidden></label><div class="modal-actions"><button class="secondary" value="cancel">Отмена</button><button class="primary" value="default">Сохранить</button></div></form></dialog><script src="./app.js"></script><script src="./event-form.js"></script><script src="./profile-menu.js"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RefTrack — кабинет судьи</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="profile-menu.css">
+  <link rel="stylesheet" href="email-login.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+      <symbol id="training" viewBox="0 0 24 24"><rect x="3" y="5" width="4" height="14" rx="1.5"/><rect x="17" y="5" width="4" height="14" rx="1.5"/><path d="M1 10v4m22-4v4M7 12h10"/></symbol>
+      <symbol id="match" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7 5 3-2 6H9l-2-6zM12 7V4l-3-1.5M12 4l3-1.5M7 10 4 9l-1 4M4 9l1-4m12 5 3-1-1-4m1 4 1 4M9 16l-2 3-3-1m3 1 3 2m5-5 2 3 3-1m-3 1-3 2"/></symbol>
+      <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.5"/><path d="M4 21q0-7 8-7t8 7"/></symbol>
+      <symbol id="link" viewBox="0 0 24 24"><path d="m10 8 4-4a4.25 4.25 0 0 1 6 6l-4 4m-2 2-4 4a4.25 4.25 0 0 1-6-6l4-4m0 6 8-8"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5"/></symbol>
+    </defs>
+  </svg>
+  <main>
+    <nav>
+      <button id="calendar-tab" class="active"><svg><use href="#calendar"/></svg>Календарь</button>
+      <button id="training-tab"><svg><use href="#training"/></svg>Тренировки</button>
+      <div class="profile">
+        <button id="cabinet-profile" aria-label="Личный кабинет"><svg><use href="#user"/></svg><span></span></button>
+      </div>
+    </nav>
+    <div id="layout">
+      <section id="content">
+        <header>
+          <h1>Календарь</h1>
+          <div class="period">
+            <button id="prev" aria-label="Назад"><svg><use href="#arrow"/></svg></button>
+            <button id="month"></button>
+            <button id="next" aria-label="Вперёд"><svg><use href="#arrow"/></svg></button>
+          </div>
+          <select id="range" aria-label="Период" hidden><option>Месяц</option><option>Год</option></select>
+        </header>
+        <div id="grid"></div>
+      </section>
+      <aside hidden>
+        <div class="row"><h2></h2><button id="close" aria-label="Закрыть">×</button></div>
+        <div id="panel"></div>
+      </aside>
+    </div>
+    <p role="alert" hidden></p>
+  </main>
+  <dialog><h2>Удалить запись?</h2><p id="delete-title"></p>
+    <form method="dialog" class="row"><button value="cancel">Отмена</button><button class="danger" value="delete">Удалить</button></form>
+  </dialog>
+  <script src="app.js"></script>
+  <script src="event-form.js"></script>
+  <script src="profile-menu.js"></script>
+</body>
+</html>
